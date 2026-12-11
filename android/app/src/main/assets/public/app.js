@@ -430,7 +430,7 @@ const defaultProgress = {
   },
   speechProfileVersion: SPEECH_PROFILE_VERSION,
   selectedChapterId: "a0",
-  lastLessonId: "a0-greetings-courtesy"
+  lastLessonId: "a0-letters-1"
 };
 
 let progress = loadProgress();
@@ -2942,7 +2942,8 @@ function renderBuildExercise(question) {
     .filter(Boolean);
   const remainingTiles = answerTiles.filter((tile) => !selectedIds.has(tile.id));
   const currentAnswer = getBuildAnswerText(question);
-  const answerState = checked ? (currentAnswer === question.answer ? "correct" : "wrong") : "";
+  const currentCorrect = checked && isAcceptedWordOrder(question, currentAnswer);
+  const answerState = checked ? (currentCorrect ? "correct" : "wrong") : "";
 
   return `
     <div class="build-exercise">
@@ -2952,7 +2953,7 @@ function renderBuildExercise(question) {
             ${escapeHtml(tile.word)}
           </button>
         `).join("") : `<span class="build-placeholder">Nederlands الفاظ یہاں بنائیں</span>`}
-        ${checked && currentAnswer === question.answer ? renderChoiceConfetti() : ""}
+        ${currentCorrect ? renderChoiceConfetti() : ""}
       </div>
       <div class="build-bank">
         ${remainingTiles.map((tile) => `
@@ -2967,6 +2968,7 @@ function renderBuildExercise(question) {
 
 function isCurrentAnswerCorrect(question) {
   if (question.type === "short-input" && !typedFallback) return getAcceptedAnswers(question).includes(normalizeTypedAnswer(selectedAnswer));
+  if (question.type === "build" || (question.type === "short-input" && typedFallback)) return isAcceptedWordOrder(question, selectedAnswer);
   return selectedAnswer === question.answer;
 }
 
@@ -4165,9 +4167,7 @@ function checkAnswer() {
   if (question.type === "build" || question.type === "sequence" || (question.type === "short-input" && typedFallback)) {
     selectedAnswer = getBuildAnswerText(question);
   }
-  const correct = question.type === "short-input" && !typedFallback
-    ? getAcceptedAnswers(question).includes(normalizeTypedAnswer(selectedAnswer))
-    : selectedAnswer === question.answer;
+  const correct = isCurrentAnswerCorrect(question);
   answerCombo = correct ? answerCombo + 1 : 0;
   bestAnswerCombo = Math.max(bestAnswerCombo, answerCombo);
   coachLine = NU.guide.onAnswer({ correct, combo: answerCombo, lessonKey: activeLessonId, index: activeQuestionIndex, total: (sessionQuestions.length ? sessionQuestions : getActiveLesson()?.questions || []).length });
@@ -5105,7 +5105,50 @@ function getTypedNearMissExplanation(question, typed) {
 }
 
 function getAcceptedAnswers(question) {
-  return [question.answer, ...(question.acceptedAnswers || [])].map(normalizeTypedAnswer);
+  const answers = [question.answer, ...(question.acceptedAnswers || [])];
+  return [...answers, ...answers.flatMap(getWordOrderVariants)].map(normalizeTypedAnswer);
+}
+
+// Dutch keeps the verb second, so a sentence may open with the subject or with a
+// time/place word: "morgen ga ik werken" and "ik ga morgen werken" are both right.
+// Only these two safe swaps are accepted; questions and clauses are left alone.
+const WORD_ORDER_SUBJECTS = new Set(["ik", "je", "jij", "u", "hij", "zij", "ze", "we", "wij", "jullie", "het"]);
+const WORD_ORDER_ADVERBS = new Set([
+  "morgen", "vandaag", "gisteren", "nu", "straks", "vanavond", "vanochtend", "vanmiddag", "vannacht",
+  "overmorgen", "eergisteren", "gisteravond", "morgenochtend", "morgenavond", "morgenmiddag",
+  "hier", "daar", "thuis", "soms", "vaak", "altijd", "elke"
+]);
+const WORD_ORDER_FRONT = new Set([...WORD_ORDER_ADVERBS, "daarna", "eerst", "dan", "in", "op", "om", "na", "volgende", "deze"]);
+const WORD_ORDER_CLAUSE_WORDS = new Set(["omdat", "dat", "want", "en", "maar", "als", "of", "die"]);
+
+function getWordOrderVariants(answer) {
+  const [, rawBody = "", end = ""] = String(answer || "").trim().match(/^(.*?)([.!?]?)$/) || [];
+  const body = rawBody.trim();
+  if (!body || end === "?" || /[,;:]/.test(body)) return [];
+  const words = body.split(/\s+/);
+  const lower = words.map((word) => word.toLowerCase());
+  if (words.length < 3 || lower.some((word) => WORD_ORDER_CLAUSE_WORDS.has(word))) return [];
+  const variants = [];
+  // "hier woon ik" -> "ik woon hier": fronted adverbial, verb, subject.
+  const subject = lower.findIndex((word, index) => index >= 2 && WORD_ORDER_SUBJECTS.has(word));
+  if (subject >= 2 && WORD_ORDER_FRONT.has(lower[0])) {
+    variants.push([words[subject], words[subject - 1], ...words.slice(0, subject - 1), ...words.slice(subject + 1)]);
+  }
+  // "ik ga morgen werken" -> "morgen ga ik werken": subject, verb, time/place word.
+  if (WORD_ORDER_SUBJECTS.has(lower[0]) && WORD_ORDER_ADVERBS.has(lower[2])) {
+    const size = lower[2] === "elke" ? 2 : 1;
+    variants.push([...words.slice(2, 2 + size), words[1], words[0], ...words.slice(2 + size)]);
+  }
+  return variants.map((parts) => `${parts.join(" ")}${end}`);
+}
+
+function isAcceptedWordOrder(question, value) {
+  if (value === question.answer) return true;
+  // Tiles keep their punctuation ("hier."), so compare word order without it.
+  const plain = (text) => normalizeTypedAnswer(text).replace(/[.!?]/g, "");
+  const given = plain(value);
+  return [question.answer, ...(question.acceptedAnswers || []), ...getWordOrderVariants(question.answer)]
+    .some((answer) => plain(answer) === given);
 }
 
 function getQuestionSpeechText(question) {
@@ -5183,7 +5226,7 @@ function getDutchSpeechRate(text, forceSlow = false, forceRegular = false) {
 }
 
 // Recorded Dutch: every course text has a regular and a slow clip spoken by
-// the Piper "pim" voice (audio/nl, built by scripts/audio). Texts without a
+// Kyutai's Pocket TTS Dutch voice (audio/nl, built by scripts/audio). Texts without a
 // clip, and browsers that cannot play Opus, use the device voice instead.
 const speechClips = window.NEDERURDU_AUDIO?.clips || {};
 const canPlaySpeechClips = (() => {

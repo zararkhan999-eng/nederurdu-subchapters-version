@@ -427,7 +427,7 @@ const a0Lessons = [
       meaning("woon", ["رہتا/رہتی ہوں", "جاتا ہوں", "میرے پاس ہے"], "رہتا/رہتی ہوں", "ik woon = میں رہتا/رہتی ہوں۔"),
       meaning("mijn naam is Ali", ["میرا نام Ali ہے", "میں Ali کے پاس ہوں", "میرا گھر Ali ہے"], "میرا نام Ali ہے", "تعارف جملہ۔"),
       meaning("ik woon in Nederland", ["میں نیدرلینڈز میں رہتا/رہتی ہوں", "میں نیدرلینڈز جاتا ہوں", "میرے پاس نیدرلینڈز ہے"], "میں نیدرلینڈز میں رہتا/رہتی ہوں", "ik woon in = میں رہتا ہوں۔"),
-      meaning("ik kom uit Pakistan", ["میں پاکستان سے آتا/آتی ہوں", "میں پاکستان میں رہتا ہوں", "میرے پاس پاکستان ہے"], "میں پاکستان سے آتا/آتی ہوں", "uit = سے۔"),
+      meaning("ik kom uit Pakistan", ["میں پاکستان سے ہوں", "میں پاکستان میں رہتا ہوں", "میرے پاس پاکستان ہے"], "میں پاکستان سے ہوں", "uit = سے۔"),
       reverse("میرا نام Ali ہے", ["mijn naam is Ali", "ik woon Ali", "ik heb Ali"], "mijn naam is Ali", "نام بتانے کا نمونہ۔")
     ]
   },
@@ -2045,7 +2045,7 @@ const a0DailyLessons = [
     builds: [
       ["کتنے بجے ہیں؟", ["hoe", "laat", "is", "het"], "hoe laat is het", "وقت پوچھنے کی ترتیب۔"],
       ["میں آج کام کرتا/کرتی ہوں", ["ik", "werk", "vandaag"], "ik werk vandaag", "فاعل، فعل، وقت۔"],
-      ["میں کل آتا/آتی ہوں", ["ik", "kom", "morgen"], "ik kom morgen", "کل = morgen۔"],
+      ["میں کل آؤں گا/گی", ["ik", "kom", "morgen"], "ik kom morgen", "کل = morgen۔"],
       ["آٹھ بجے", ["om", "acht", "uur"], "om acht uur", "پورے گھنٹے کا فقرہ۔"]
     ]
   }),
@@ -3293,7 +3293,7 @@ const a1ExpansionTopics = [
     description: "کام کا وقت، وقفہ، تاخیر، بیماری، اور شفٹ کا پیغام۔",
     focus: "کام کے پیغام میں vandaag, morgen, laat, ziek, rooster بہت ضروری ہیں۔",
     words: [["werk","کام","werk"],["rooster","شیڈول","rooster"],["pauze","وقفہ","wachten"],["baas","ذمہ دار","persoon"],["collega","ساتھی","persoon"],["te laat","دیر سے","wachten"],["ziek","بیمار","ziek"],["dienst","شفٹ","rooster"]],
-    phrases: [["ik begin om negen uur","میں نو بجے شروع کرتا / کرتی ہوں","حال: کام شروع ہونے کا وقت ہے۔"],["ik heb om twaalf uur pauze","میرا بارہ بجے وقفہ ہے","حال: وقفے کا وقت ہے۔"],["ik kom vandaag later","میں آج دیر سے آؤں گا / گی","حال: دیر سے آنے کا پیغام ہے۔"],["ik ben ziek en kan niet werken","میں بیمار ہوں اور کام نہیں کر سکتا / سکتی","حال: بیماری کی اطلاع ہے۔"],["staat het rooster in de app?","کیا شیڈول ایپ میں ہے؟","حال: شیڈول پوچھنا ہے۔"],["ik werk morgen niet","میں کل کام نہیں کرتا / کرتی","حال: کل کام نہیں ہے۔"],["kan ik met mijn baas spreken?","کیا میں اپنے ذمہ دار سے بات کر سکتا / سکتی ہوں؟","حال: ذمہ دار سے بات چاہیے۔"],["mijn dienst is veranderd","میری شفٹ بدل گئی ہے","حال: شیڈول بدل گیا۔"]]
+    phrases: [["ik begin om negen uur","میں نو بجے شروع کرتا / کرتی ہوں","حال: کام شروع ہونے کا وقت ہے۔"],["ik heb om twaalf uur pauze","میرا بارہ بجے وقفہ ہے","حال: وقفے کا وقت ہے۔"],["ik kom vandaag later","میں آج دیر سے آؤں گا / گی","حال: دیر سے آنے کا پیغام ہے۔"],["ik ben ziek en kan niet werken","میں بیمار ہوں اور کام نہیں کر سکتا / سکتی","حال: بیماری کی اطلاع ہے۔"],["staat het rooster in de app?","کیا شیڈول ایپ میں ہے؟","حال: شیڈول پوچھنا ہے۔"],["ik werk morgen niet","میں کل کام نہیں کروں گا / گی","حال: کل کام نہیں ہے۔"],["kan ik met mijn baas spreken?","کیا میں اپنے ذمہ دار سے بات کر سکتا / سکتی ہوں؟","حال: ذمہ دار سے بات چاہیے۔"],["mijn dienst is veranderd","میری شفٹ بدل گئی ہے","حال: شیڈول بدل گیا۔"]]
   },
   {
     id: "a1-money-bank",
@@ -5812,7 +5812,7 @@ replaceSeedConceptsV4("a0-name-land-city", [
   ["stad", "شہر"],
   ["mijn naam is Ali", "میرا نام Ali ہے"],
   ["ik woon in Nederland", "میں نیدرلینڈز میں رہتا/رہتی ہوں"],
-  ["ik kom uit Pakistan", "میں پاکستان سے آتا/آتی ہوں"]
+  ["ik kom uit Pakistan", "میں پاکستان سے ہوں"]
 ]);
 replaceSeedConceptsV4("a0-hebben-1", [
   ["ik heb een boek", "میرے پاس ایک کتاب ہے"],
@@ -7566,7 +7566,7 @@ const a1AuthoredCurriculumV4 = {
         ["was", "دھلائی"],
         ["ik moet de kamer schoonmaken", "مجھے کمرہ صاف کرنا ہے"],
         ["stofzuiger", "ویکیوم"],
-        ["ik doe vandaag de was", "میں آج کپڑے دھوتا یا دھوتی ہوں"],
+        ["ik doe vandaag de was", "میں آج کپڑے دھوؤں گا یا دھوؤں گی"],
         ["de keuken is schoon", "کچن صاف ہے"],
         ["de badkamer is vies", "باتھ روم گندا ہے"]
       ],
@@ -7575,7 +7575,7 @@ const a1AuthoredCurriculumV4 = {
         ["was", "دھونے والے کپڑوں یا کپڑے دھونے کے کام کے لیے de was کہیں۔", "یہ کپڑوں کی دھلائی ہے؛ گھر کی عمومی صفائی نہیں۔", "یہاں de was اسم ہے: دھونے والے کپڑے۔ آگے پیغام والے حصے میں یہی لفظ was فعل بن کر آئے گا، جس کا مطلب تھا یا تھی ہے۔ پہچان: de کے ساتھ was ہمیشہ کپڑوں کی دھلائی ہے۔", "De was.", "کپڑوں کی دھلائی۔", "واس"],
         ["ik moet de kamer schoonmaken", "کمرہ صاف کرنا ضروری ہو تو اپنی ذمہ داری مکمل جملے میں کہیں۔", "moet ضرورت بتاتا ہے؛ کام مکمل ہو چکا ہو یہ نہیں کہتا۔", "schoonmaken کو آخر میں رکھیں؛ ik moet schoonmaken de kamer نہ کہیں۔", "Ik moet de kamer schoonmaken.", "مجھے کمرہ صاف کرنا ہے۔", "اِک موت دَ کا مَر سخون ما کَن"],
         ["stofzuiger", "فرش صاف کرنے والی ویکیوم مشین کے لیے stofzuiger کہیں۔", "یہ صفائی کا آلہ ہے؛ schoonmaken پورا کام ہے۔", "stofzuiger کو جھاڑو یا کپڑے دھونے کے آلے کے معنی میں نہ لیں۔", "De stofzuiger.", "ویکیوم مشین۔", "ستوف زاؤ خَر"],
-        ["ik doe vandaag de was", "آج کپڑے دھونے کا منصوبہ یا کام بتانے کے لیے یہ مکمل جملہ کہیں۔", "یہ آج کا دھلائی کام ہے؛ کمرہ صاف کرنے کی بات الگ ہے۔", "vandaag کو doe اور de was کے درمیان رکھیں۔", "Ik doe vandaag de was.", "میں آج کپڑے دھوتا یا دھوتی ہوں۔", "اِک دو فان داخ دَ واس"],
+        ["ik doe vandaag de was", "آج کپڑے دھونے کا منصوبہ یا کام بتانے کے لیے یہ مکمل جملہ کہیں۔", "یہ آج کا دھلائی کام ہے؛ کمرہ صاف کرنے کی بات الگ ہے۔", "vandaag کو doe اور de was کے درمیان رکھیں۔", "Ik doe vandaag de was.", "میں آج کپڑے دھوؤں گا یا دھوؤں گی۔", "اِک دو فان داخ دَ واس"],
         ["de keuken is schoon", "صفائی کے بعد کچن کی صاف حالت مکمل جملے میں بتائیں۔", "schoon صاف حالت ہے؛ schoonmaken صفائی کا عمل ہے۔", "is کو نہ چھوڑیں؛ de keuken schoon مکمل جملہ نہیں۔", "De keuken is schoon.", "کچن صاف ہے۔", "دَ کو کَن اِس سخون"],
         ["de badkamer is vies", "باتھ روم گندا ہو تو اس کی حالت مکمل جملے میں بتائیں۔", "vies گندی حالت ہے؛ schoon اس کا صاف مقابل ہے۔", "schoon اور vies کے معنی الٹ نہ کریں۔", "De badkamer is vies.", "باتھ روم گندا ہے۔", "دَ بات کا مَر اِس فیس"]
       ]),
@@ -7589,7 +7589,7 @@ const a1AuthoredCurriculumV4 = {
         drills: [
           pickDrillV4("ik moet de keuken schoonmaken", ["ik moet schoonmaken de keuken", "ik schoonmaken moet de keuken"], "مجھے کچن صاف کرنا ہے", {"ik moet schoonmaken de keuken": "moet کے ساتھ schoonmaken جملے کے آخر میں جاتا ہے۔", "ik schoonmaken moet de keuken": "moet دوسرے نمبر پر اور schoonmaken آخر میں آتا ہے۔"}),
           pickDrillV4("ik moet vandaag de badkamer schoonmaken", ["ik moet schoonmaken vandaag de badkamer", "ik moet vandaag schoonmaken de badkamer"], "مجھے آج باتھ روم صاف کرنا ہے", {"ik moet schoonmaken vandaag de badkamer": "schoonmaken سب سے آخر میں آتا ہے۔", "ik moet vandaag schoonmaken de badkamer": "de badkamer فعل سے پہلے آتا ہے؛ schoonmaken آخر میں۔"}),
-          pickDrillV4("vandaag doe ik de was", ["vandaag ik doe de was", "vandaag de was ik doe"], "آج میں کپڑے دھوتا ہوں", {"vandaag ik doe de was": "vandaag پہلے ہو تو فعل doe فوراً اس کے بعد آتا ہے۔", "vandaag de was ik doe": "فعل دوسرے نمبر پر آتا ہے، آخر میں نہیں۔"}),
+          pickDrillV4("vandaag doe ik de was", ["vandaag ik doe de was", "vandaag de was ik doe"], "آج میں کپڑے دھوؤں گا", {"vandaag ik doe de was": "vandaag پہلے ہو تو فعل doe فوراً اس کے بعد آتا ہے۔", "vandaag de was ik doe": "فعل دوسرے نمبر پر آتا ہے، آخر میں نہیں۔"}),
           gapDrillV4("de keuken ___ schoon", "is", ["moet", "doe"], "کچن صاف ہے", {"moet": "moet کے ساتھ دوسرا فعل چاہیے؛ حالت بتانے کے لیے is۔", "doe": "doe کام کرنے کا فعل ہے؛ حالت کے لیے is۔"})
         ]
       },
@@ -8002,7 +8002,7 @@ const a1AuthoredCurriculumV4 = {
     },
     "a1-work-schedule": {
       title:"Rooster en verandering op het werk",unitLabel:"A1: پیغام، اسکول اور کام",outcomeUrdu:"کام کا rooster اور dienst پڑھنا، آغاز اور وقفہ بتانا، بیماری یا کل کی عدم دستیابی لکھنا، اور بدلی ڈیوٹی پر ذمہ دار سے بات مانگنا۔",
-      seedConcepts:[["mijn dienst is veranderd","میری ڈیوٹی بدل گئی ہے"],["rooster","اوقات کی فہرست"],["dienst","ڈیوٹی"],["pauze","وقفہ"],["baas","ذمہ دار یا باس"],["ik begin om negen uur","میں نو بجے شروع کرتا یا کرتی ہوں"],["ik heb om twaalf uur pauze","میرا بارہ بجے وقفہ ہے"],["ik werk morgen niet","میں کل کام نہیں کرتا یا کرتی"],["ik ben ziek en kan niet werken","میں بیمار ہوں اور کام نہیں کر سکتا یا سکتی"],["kan ik met mijn baas spreken?","کیا میں اپنے باس سے بات کر سکتا یا سکتی ہوں؟"],["staat het rooster in de app?","کیا اوقات ایپ میں ہیں؟"]],
+      seedConcepts:[["mijn dienst is veranderd","میری ڈیوٹی بدل گئی ہے"],["rooster","اوقات کی فہرست"],["dienst","ڈیوٹی"],["pauze","وقفہ"],["baas","ذمہ دار یا باس"],["ik begin om negen uur","میں نو بجے شروع کرتا یا کرتی ہوں"],["ik heb om twaalf uur pauze","میرا بارہ بجے وقفہ ہے"],["ik werk morgen niet","میں کل کام نہیں کروں گا یا گی"],["ik ben ziek en kan niet werken","میں بیمار ہوں اور کام نہیں کر سکتا یا سکتی"],["kan ik met mijn baas spreken?","کیا میں اپنے باس سے بات کر سکتا یا سکتی ہوں؟"],["staat het rooster in de app?","کیا اوقات ایپ میں ہیں؟"]],
       teaching:authoredA1TeachingV4([
         ["mijn dienst is veranderd","مقرر ڈیوٹی بدل جائے تو مکمل تبدیلی واضح کریں۔","یہ ایک dienst کی تبدیلی ہے؛ پورا rooster کہاں ہے یہ الگ سوال ہے۔","veranderd بدلی ہوئی حالت ہے؛ اسے is کے بعد رکھ کر ڈیوٹی کی تبدیلی مکمل کریں۔","Mijn dienst is veranderd.","میری ڈیوٹی بدل گئی ہے۔","مَین دینسٹ اِس فَر آن دَرت"],
         ["rooster","کام کے دن، ڈیوٹی اور وقت کی فہرست کو rooster کہیں۔","یہ پوری فہرست ہے؛ dienst ایک ڈیوٹی ہے۔","rooster کو وقفہ pauze نہ سمجھیں۔","rooster — dienst","اوقات — ڈیوٹی۔","روس تَر"],
@@ -8011,7 +8011,7 @@ const a1AuthoredCurriculumV4 = {
         ["baas","کام میں ذمہ دار شخص یا باس کو baas کہیں۔","یہ ذمہ دار شخص ہے؛ collega ساتھی ہے۔","baas کو پوری کمپنی کے معنی میں نہ لیں۔","baas — collega","باس — ساتھی۔","باس"],
         ["ik begin om negen uur","اپنا کام شروع ہونے کا گھڑی والا وقت بتائیں۔","یہ آغاز ہے؛ pauze کا وقت الگ ہے۔","om کو وقت سے پہلے رکھیں۔","Ik begin om negen uur.","میں نو بجے شروع کرتا یا کرتی ہوں۔","اِک بَ خِن اوم نے خَن یور"],
         ["ik heb om twaalf uur pauze","اپنے وقفے کا گھڑی والا وقت مکمل جملے میں بتائیں۔","یہ pauze ہے؛ کام شروع ہونے کا وقت نہیں۔","om twaalf uur کو pauze سے پہلے رکھیں۔","Ik heb om twaalf uur pauze.","میرا بارہ بجے وقفہ ہے۔","اِک ہَپ اوم توالف یور پاؤ زَ"],
-        ["ik werk morgen niet","کل کام پر دستیاب نہ ہوں تو مختصر واضح اطلاع دیں۔","یہ کل کی عدم دستیابی ہے؛ آج بیماری کی وجہ الگ ہو سکتی ہے۔","یہ کام کی نفی ہے، اس لیے niet پورے بیان کے آخر میں آتا ہے اور morgen دن بتاتا ہے۔","Ik werk morgen niet.","میں کل کام نہیں کرتا یا کرتی۔","اِک ویرک مور خَن نیت"],
+        ["ik werk morgen niet","کل کام پر دستیاب نہ ہوں تو مختصر واضح اطلاع دیں۔","یہ کل کی عدم دستیابی ہے؛ آج بیماری کی وجہ الگ ہو سکتی ہے۔","یہ کام کی نفی ہے، اس لیے niet پورے بیان کے آخر میں آتا ہے اور morgen دن بتاتا ہے۔","Ik werk morgen niet.","میں کل کام نہیں کروں گا یا گی۔","اِک ویرک مور خَن نیت"],
         ["ik ben ziek en kan niet werken","بیماری اور کام نہ کر سکنے کی وجہ ایک مکمل جملے میں دیں۔","یہ بیماری کی وجہ ہے؛ dienst کی تبدیلی الگ مسئلہ ہے۔","en کے دونوں طرف مکمل بات رکھیں۔","Ik ben ziek en kan niet werken.","میں بیمار ہوں اور کام نہیں کر سکتا یا سکتی۔","اِک بَین زیک اَن کان نیت ویر کَن"],
         ["kan ik met mijn baas spreken","ڈیوٹی یا rooster کے مسئلے پر ذمہ دار سے بات مانگیں۔","یہ گفتگو کی درخواست ہے؛ collega سے عام بات نہیں۔","met mijn baas کو spreken سے پہلے رکھیں۔","Kan ik met mijn baas spreken?","کیا میں اپنے باس سے بات کر سکتا یا سکتی ہوں؟","کان اِک مَت مَین باس سپرے کَن"],
         ["staat het rooster in de app","کام کے اوقات ایپ میں ہونے کی تصدیق پوچھیں۔","یہ rooster کی جگہ پوچھتا ہے؛ dienst بدلنے کی اطلاع نہیں۔","ہاں یا نہیں سوال میں staat پہلے رکھیں۔","Staat het rooster in de app?","کیا اوقات ایپ میں ہیں؟","ستات ہَت روس تَر اِن دَ ایپ"]
@@ -8253,7 +8253,7 @@ const a1AuthoredCurriculumV4 = {
       variantContexts:["ایک ہی دن میں تعارف، خاندان، وقت، ملاقات، گھر، واپسی، راستہ، صحت، اور کام کی اطلاع مکمل کریں","منصوبہ بدل گیا ہے؛ ضروری معلومات سنیں، دستاویز پڑھیں، اور مناسب سیکھی ہوئی باتیں استعمال کریں","اپنی اور خاندان کی معلومات سے شروع کریں، پھر گھر، خریداری، صحت، سفر، اور کام کے کام مکمل کریں"],
       targets:[
         {lessonId:"a1-details-forms",dutch:"mijn naam is Zarar",related:[{lessonId:"a1-hebben-family",dutch:"ik heb een broer"}],compoundDutch:"mijn naam is Zarar. ik heb een broer.",compoundUrdu:"میرا نام Zarar ہے۔ میرا ایک بھائی ہے۔",taskUrdu:"اپنا نام اور خاندان کی ایک معلومات دونوں واضح کریں۔"},
-        {lessonId:"a1-daily-routine",dutch:"ik heb om twaalf uur pauze",related:[{lessonId:"a1-appointments",dutch:"hoe laat is de afspraak?"}],compoundDutch:"ik heb om twaalf uur pauze. hoe laat is de afspraak?",compoundUrdu:"میری بارہ بجے چھٹی ہے۔ ملاقات کتنے بجے ہے؟",taskUrdu:"اپنا روزمرہ وقت بتائیں اور ملاقات کا وقت پوچھیں۔"},
+        {lessonId:"a1-daily-routine",dutch:"ik heb om twaalf uur pauze",related:[{lessonId:"a1-appointments",dutch:"hoe laat is de afspraak?"}],compoundDutch:"ik heb om twaalf uur pauze. hoe laat is de afspraak?",compoundUrdu:"میرا بارہ بجے وقفہ ہے۔ ملاقات کتنے بجے ہے؟",taskUrdu:"اپنا روزمرہ وقت بتائیں اور ملاقات کا وقت پوچھیں۔"},
         {lessonId:"a1-house-search-extra",dutch:"wanneer is de woning beschikbaar?",taskUrdu:"مکان کے اشتہار سے دستیابی سمجھ کر مناسب سوال پوچھیں۔"},
         {lessonId:"a1-shopping-returns",dutch:"kan ik mijn geld terugkrijgen?",related:[{lessonId:"a1-modal-verbs",dutch:"mag ik iets vragen?"}],compoundDutch:"mag ik iets vragen? kan ik mijn geld terugkrijgen?",compoundUrdu:"کیا میں کچھ پوچھ سکتا ہوں؟ کیا مجھے اپنے پیسے واپس مل سکتے ہیں؟",taskUrdu:"پہلے ادب سے سوال کی اجازت لیں، پھر رسید کے ساتھ رقم واپس لینے کا پوچھیں۔"},
         {lessonId:"a1-directions-town",dutch:"hoe kom ik bij de apotheek?",related:[{lessonId:"a1-pharmacy-medicine",dutch:"heeft u iets tegen de pijn?"}],compoundDutch:"hoe kom ik bij de apotheek? heeft u iets tegen de pijn?",compoundUrdu:"میں دواخانے کیسے پہنچوں؟ کیا آپ کے پاس درد کے لیے کچھ ہے؟",taskUrdu:"پہلے دواخانے کا راستہ پوچھیں، پھر وہاں درد کی دوا مانگیں۔"},
@@ -9684,7 +9684,7 @@ const a2RemainingLessonProfilesV4 = [
     guidanceOffset: 1,
     seedConcepts: [
       { dutch: "ik zoek een baan", urdu: "میں نوکری تلاش کر رہا / رہی ہوں" },
-      { dutch: "ik begin maandag met mijn baan", urdu: "میں پیر کو اپنی نوکری شروع کرتا / کرتی ہوں" },
+      { dutch: "ik begin maandag met mijn baan", urdu: "میں پیر کو اپنی نوکری شروع کروں گا / گی" },
       { dutch: "dit is mijn contract", urdu: "یہ میرا معاہدہ ہے" },
       { dutch: "hoeveel uur staat in mijn contract?", urdu: "میرے معاہدے میں کتنے گھنٹے لکھے ہیں؟" },
       { dutch: "wanneer krijg ik mijn salaris?", urdu: "مجھے تنخواہ کب ملے گی؟" },
@@ -13699,7 +13699,7 @@ function a0PracticalUsePromptV4(concept, lesson) {
     return askForTarget("ابتدائی پڑھنے کے کارڈ پر ایک صاف تصویر بنی ہے۔");
   }
   if (/^a0-sounds-/.test(lesson.id) && !isPhrase) {
-    return askForTarget(`تصویری کارڈ پر ${urdu} کی تصویر ہے اور نیچے اس کا ڈچ نام لکھنا ہے۔`);
+    return askForTarget(`تصویری کارڈ پر یہ تصویر ہے: ${urdu}۔ نیچے اس کا ڈچ نام لکھنا ہے۔`);
   }
 
   const exactScenes = {
@@ -13958,7 +13958,7 @@ function practicalSituationV4(concept, lesson) {
     "یہ معنی"
   );
   const templates = {
-    greeting: `آپ کسی شخص سے ملتے یا رخصت ہوتے ہیں؛ “${targetMeaning}” کے مطابق بات کرنی ہے`,
+    greeting: `کسی سے ملتے یا بات کرتے ہوئے آپ کو یہ کہنا ہے: “${targetMeaning}”`,
     help: `گفتگو میں مدد یا وضاحت کی ضرورت ہے؛ “${targetMeaning}” والی بات کہنا یا جواب دینا ہے`,
     sound: `آپ یہ ڈچ آواز یا لفظ سنتے ہیں؛ “${targetMeaning}” پہچان کر مناسب جواب دینا ہے`,
     identity: `تعارف یا ذاتی معلومات کی گفتگو میں “${targetMeaning}” بتانا یا پوچھنا ہے`,
@@ -17975,10 +17975,10 @@ function applyDistractorEngineV4() {
           // hello/goodbye words are held back.
           if (question.type === "situation" && !inRun && fact.domain === "greeting" && targetGreeting
             && salutationConceptV4(candidate) && salutationConceptV4(concept)) continue;
-          // In the alphabet and sounds unit a letter never stands in for a
-          // word (or a word for a letter), and the rule card's word chain
-          // ("pen — peen, bot — boot") is never a wrong option.
-          if (phonics && (fact.letter !== targetLetter || /\s—\s/.test(candidate.dutch))) continue;
+          // A letter never stands in for a word (or a word for a letter), and a
+          // sounds rule card's word chain ("pen — peen, bot — boot") is never a
+          // wrong option. A0 now opens with the letters, so this holds in every lesson.
+          if (fact.letter !== targetLetter || /\s—\s/.test(candidate.dutch)) continue;
           if (picture) {
             // Only words the audit can place in a different picture group, so
             // two options never look alike; "person" and "place" are also
