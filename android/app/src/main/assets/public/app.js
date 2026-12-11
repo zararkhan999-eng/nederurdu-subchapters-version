@@ -993,7 +993,9 @@ function completedCount() {
 }
 
 function isBeginnerFirstHome() {
-  return Boolean(progress.settings.beginnerMode) && !(progress.completedLessons || []).length;
+  // A finished part of a lesson counts as started, so home says "continue", not "start".
+  const startedRuns = Object.values(progress.lessonRunProgress || {}).some((state) => (state?.completedRunIds || []).length);
+  return Boolean(progress.settings.beginnerMode) && !(progress.completedLessons || []).length && !startedRuns;
 }
 
 function chapterCompletedCount(chapter) {
@@ -3008,6 +3010,9 @@ function getVisualForQuestion(question, lesson) {
 }
 
 function getExerciseVisual(question, lesson) {
+  // A letter picture is the letter itself: while the learner still has to pick
+  // the Dutch letter, showing it would give the answer away.
+  if (!checked && /^letter-/.test(question?.visualId || "") && !/[؀-ۿ]/.test(String(question.answer || ""))) return null;
   return question?.visualId ? getWordVisualById(question.visualId) : getVisualForQuestion(question, lesson);
 }
 
@@ -3173,7 +3178,10 @@ function renderComplete() {
       </section>
 
       <div class="pl-stat-row complete-metrics" aria-label="نتیجہ">
-        <span class="pl-stat pl-stat-xp"><small>پوائنٹس</small><strong class="latin" data-count-up="${result.xp || 0}" data-count-prefix="+">+${result.xp || 0}</strong><i aria-hidden="true">${renderStatIcon("star")}</i></span>
+        ${!result.xp && hasMoreLearning
+          // Points come when the whole lesson is done; after one part, "+0" reads as broken.
+          ? `<span class="pl-stat pl-stat-xp"><small>باقی حصے</small><strong class="latin">${result.remainingRuns}</strong><i aria-hidden="true">${renderStatIcon("star")}</i></span>`
+          : `<span class="pl-stat pl-stat-xp"><small>پوائنٹس</small><strong class="latin" data-count-up="${result.xp || 0}" data-count-prefix="+">+${result.xp || 0}</strong><i aria-hidden="true">${renderStatIcon("star")}</i></span>`}
         <span class="pl-stat pl-stat-score"><small>آزاد جانچ</small><strong class="latin" data-count-up="${percent}" data-count-suffix="%">${percent}%</strong><i aria-hidden="true">${renderStatIcon("target")}</i></span>
         <span class="pl-stat pl-stat-right"><small>درست</small><strong class="latin">${result.correct}/${result.total}</strong><i aria-hidden="true">${renderStatIcon("check")}</i></span>
       </div>
@@ -3345,6 +3353,7 @@ function renderSettings() {
       <div class="settings-about">
         <p><b>رازداری:</b> سیکھنے کا ریکارڈ صرف اسی فون میں محفوظ ہوتا ہے۔ کوئی اکاؤنٹ، اشتہار، یا ٹریکنگ نہیں، اور ایپ انٹرنیٹ استعمال نہیں کرتی۔</p>
         <p><b>ورژن:</b> <span class="latin" dir="ltr">${APP_VERSION}</span></p>
+        <p><b>ڈچ آواز:</b> <span class="latin" dir="ltr">Pocket TTS by Kyutai (CC BY 4.0) · voice based on the CML-TTS dataset (CC BY 4.0)</span></p>
       </div>
       <p class="pl-settings-foot"><span aria-hidden="true">${NU.cat.render({ face: true, size: 34 })}</span>NederUrdu · <b class="latin">${NU.cat.NAME}</b> کے ساتھ ڈچ سیکھیں</p>
     </section>
