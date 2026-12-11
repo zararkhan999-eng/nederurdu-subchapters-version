@@ -15,7 +15,7 @@ folder; regenerate them with `node scripts/render-store-graphics.js`.
 ```
 NederUrdu helps Urdu speakers learn the Dutch they need for daily life in the Netherlands — explained in Urdu, step by step, from your very first word.
 
-Start at zero. A0 begins with greetings, sounds, and the Dutch alphabet. A1 and A2 take you to real situations: introducing yourself and your family, the doctor and pharmacy, the gemeente and forms, school and childcare, work rosters, shopping and returns, transport, housing repairs, bills, and polite emails.
+Start at zero. A0 begins with the Dutch alphabet and its sounds, then your first words and sentences. A1 and A2 take you to real situations: introducing yourself and your family, the doctor and pharmacy, the gemeente and forms, school and childcare, work rosters, shopping and returns, transport, housing repairs, bills, and polite emails.
 
 HOW EVERY LESSON WORKS
 • Learn — each new word or sentence is taught first, with its Urdu meaning, pronunciation in Urdu letters, and regular and slow Dutch audio
@@ -25,7 +25,7 @@ HOW EVERY LESSON WORKS
 • Check — a final check, with every mistake explained in Urdu and practised again
 
 ALSO INSIDE
-• 95 lessons across A0, A1, and A2, plus 28 real-life missions
+• 114 lessons across A0, A1, and A2, plus 30 real-life missions
 • Review that brings back the words you find hardest
 • Your personal word list with audio
 • Dutch letters and sounds that do not exist in Urdu (ui, eu, uu, g, sch)
@@ -35,7 +35,7 @@ PRIVATE AND OFFLINE
 • No account, no ads, no tracking
 • Works completely offline — your progress stays on your phone
 
-Pronunciation uses your phone's Dutch text-to-speech voice. If your phone does not have one yet, NederUrdu shows you where to download it.
+All Dutch audio is recorded and built into the app, in regular and slow speed, so it works offline. Dutch speech generated with Pocket TTS by Kyutai (CC BY 4.0), voice based on the CML-TTS dataset (CC BY 4.0).
 ```
 
 **App category**: Education

@@ -2969,7 +2969,7 @@ test("A0 learning runs respect the small-target cap and retain explicit media", 
     };
   });
 
-  expect(audit.order[0]).toBe("a0-greetings-courtesy");
+  expect(audit.order[0]).toBe("a0-letters-1");
   for (const lesson of audit.lessons) {
     expect(lesson.structuredConcepts, lesson.id).toBe(true);
     expect(lesson.missingImageIds, lesson.id).toEqual([]);
@@ -6060,7 +6060,7 @@ test("A2 full chapter has eight authored practical units and one separate comple
     "a2-bills-banking",
     "a2-messages-emails"
   ]);
-  expect(audit.lessonCount).toBe(19);
+  expect(audit.lessonCount).toBe(20);
   expect(audit.unitMissionIds).toHaveLength(8);
   expect(new Set(audit.unitMissionIds).size).toBe(8);
   expect(audit.completionMissionId).toBe("a2-chapter-completion-mission");
@@ -6474,4 +6474,25 @@ test("reading texts: four real-life texts close a Use phase with 3-4 questions",
   await page.evaluate((option) => { chooseAnswer(option); checkAnswer(); }, wrong);
   await expect(page.locator(".quiz-feedback-panel.wrong")).toBeVisible();
   await expect(page.locator(".quiz-feedback-panel.wrong")).toContainText("10 مارچ سے پہلے");
+});
+
+test("word-order exercises accept both verb-second orders and nothing looser", async ({ page }) => {
+  await openCleanApp(page);
+  const results = await page.evaluate(() => {
+    const build = (answer) => ({ type: "build", answer });
+    return {
+      hier: isAcceptedWordOrder(build("hier woon ik"), "ik woon hier"),
+      morgen: isAcceptedWordOrder(build("ik ga morgen werken"), "morgen ga ik werken"),
+      weekend: isAcceptedWordOrder(build("in het weekend ben ik thuis"), "ik ben in het weekend thuis"),
+      punctuatedTile: isAcceptedWordOrder(build("ik ben vandaag ziek."), "vandaag ben ik ziek."),
+      exact: isAcceptedWordOrder(build("ik woon hier"), "ik woon hier"),
+      wrongVerbPlace: isAcceptedWordOrder(build("hier woon ik"), "hier ik woon"),
+      objectHet: isAcceptedWordOrder(build("de verwarming doet het niet"), "het doet de verwarming niet"),
+      question: isAcceptedWordOrder(build("waar woon je?"), "je woon waar?")
+    };
+  });
+  expect(results).toEqual({
+    hier: true, morgen: true, weekend: true, punctuatedTile: true, exact: true,
+    wrongVerbPlace: false, objectHet: false, question: false
+  });
 });

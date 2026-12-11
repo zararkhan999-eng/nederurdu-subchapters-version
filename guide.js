@@ -301,7 +301,9 @@ NU.guide = (() => {
 
     const target = s.target && document.querySelector(s.target);
     // Jump (not smooth-scroll) so the spotlight can glide to where the target really is.
-    if (target && !target.closest(".bottom-nav,.progress-header")) target.scrollIntoView({ block: "center", behavior: "instant" });
+    // Header and nav buttons only need to be on screen: the header scrolls away with
+    // the page, so an earlier step can leave the settings button above the viewport.
+    if (target) target.scrollIntoView({ block: target.closest(".bottom-nav,.progress-header") ? "nearest" : "center", behavior: "instant" });
     requestAnimationFrame(() => requestAnimationFrame(() => place(false)));
     NU.sound.play(index === 0 ? "bell" : "pop");
     const pim = root.querySelector(".guide-card-pim .nu-cat");

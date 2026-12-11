@@ -55,7 +55,9 @@
 #app .pl-complete .learning-recap>div strong{font-size:22px;font-weight:800;color:var(--pl-ink)}
 #app .pl-complete .learning-recap>div small{font-size:12px;color:var(--pl-muted)}
 #app .pl-complete .learning-recap>small{color:var(--pl-muted);font-size:12px}
-#app .pl-complete .complete-actions{gap:12px;margin:20px 6px 0}
+/* The next step stays on screen: the result cards scroll behind a fixed action bar, like the lesson's answer bar. */
+#app .pl-complete{padding-bottom:calc(250px + env(safe-area-inset-bottom));-webkit-backdrop-filter:none;backdrop-filter:none}
+#app .pl-complete .complete-actions{gap:12px;margin:0;position:fixed;bottom:0;right:50%;transform:translateX(50%);width:min(460px,100%);z-index:60;padding:22px 20px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,#fffaf300,#fffaf3 26%)}
 
 /* ---- Passport page --------------------------------------------------------- */
 #app .pl-passport{padding-bottom:30px}
